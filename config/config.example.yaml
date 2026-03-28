@@ -1,0 +1,39 @@
+# Incident Investigator Configuration
+# Copy this file to config.yaml and fill in your credentials.
+# NEVER commit config.yaml — it contains secrets.
+
+# Business hours for off-hours anomaly detection (24h format, local timezone)
+business_hours:
+  start: "08:00"
+  end: "18:00"
+  timezone: "America/Los_Angeles"
+  work_days: [1, 2, 3, 4, 5] # Monday=1, Sunday=7
+
+# Anomaly detection thresholds
+anomaly:
+  # Maximum plausible travel speed in km/h (above this = impossible travel)
+  max_travel_speed_kmh: 900
+  # Number of operations in a window that qualifies as bulk
+  bulk_operation_threshold: 10
+  bulk_operation_window_minutes: 5
+
+# Data sources
+sources:
+  entra:
+    enabled: true
+    tenant_id: "YOUR_TENANT_ID"
+    client_id: "YOUR_CLIENT_ID"
+    client_secret: "YOUR_CLIENT_SECRET" # Use certificate auth in production
+    # Required Graph API permissions (Application):
+    #   AuditLog.Read.All, Directory.Read.All
+
+  google_workspace:
+    enabled: true
+    service_account_key_path: "/path/to/service-account-key.json"
+    delegated_user: "admin@yourdomain.com"
+    customer_id: "YOUR_CUSTOMER_ID"
+
+  email:
+    enabled: true
+    # Directory containing .eml files to parse
+    eml_directory: "/path/to/eml/files"

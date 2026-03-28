@@ -1,0 +1,5 @@
+click==8.1.7
+pyyaml==6.0.2
+httpx==0.27.2
+rich==13.9.4
+geopy==2.4.1

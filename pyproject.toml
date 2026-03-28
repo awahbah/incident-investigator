@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "incident-investigator"
+version = "0.1.0"
+description = "CLI tool for building investigation timelines from enterprise log sources"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [
+    {name = "Athanasius Wahbah", email = "wahbah@me.com"},
+]
+keywords = ["investigation", "timeline", "security", "logs", "entra", "google-workspace"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+]
+dependencies = [
+    "click>=8.1,<9",
+    "pyyaml>=6.0,<7",
+    "httpx>=0.27,<1",
+    "rich>=13.0,<14",
+    "geopy>=2.4,<3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0,<9",
+    "mypy>=1.8,<2",
+    "ruff>=0.3,<1",
+]
+
+[project.scripts]
+investigate = "investigator.cli:cli"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
